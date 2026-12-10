@@ -1,9 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function App() {
   const [trades, setTrades] = useState([])
 
-  function addTrade(event) {
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadTrades() {
+      try {
+        const response = await fetch('/trades', { signal: controller.signal })
+        if (!response.ok) throw new Error('Trade history request failed')
+        setTrades(await response.json())
+      } catch {
+        if (!controller.signal.aborted) {
+          setError('Could not load trades. Check that FastAPI is running, then refresh.')
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }
+
+    loadTrades()
+    return () => controller.abort()
+  }, [])
+
+  async function addTrade(event) {
     event.preventDefault()
 
     const form = event.currentTarget
@@ -11,20 +36,36 @@ export default function App() {
     const instrument = fields.get('instrument').trim().toUpperCase()
 
     if (!instrument) {
+      setError('Enter an instrument.')
       form.elements.instrument.focus()
       return
     }
 
-    const trade = {
-      id: crypto.randomUUID(),
-      instrument,
-      entryTime: fields.get('entryTime'),
-      pnl: Number(fields.get('pnl')),
-      followedCriteria: fields.get('followedCriteria') === 'yes',
-    }
+    setSaving(true)
+    setError('')
 
-    setTrades((previous) => [trade, ...previous])
-    form.reset()
+    try {
+      const response = await fetch('/trades', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instrument,
+          entryTime: fields.get('entryTime'),
+          pnl: Number(fields.get('pnl')),
+          followedCriteria: fields.get('followedCriteria') === 'yes',
+        }),
+      })
+
+      if (!response.ok) throw new Error('Trade save request failed')
+
+      const savedTrade = await response.json()
+      setTrades((previous) => [savedTrade, ...previous])
+      form.reset()
+    } catch {
+      setError('Could not save the trade. Check the form and that FastAPI is running.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -58,10 +99,15 @@ export default function App() {
             </select>
           </label>
         </p>
-        <button type="submit">Add trade</button>
+        <button type="submit" disabled={loading || saving}>
+          {saving ? 'Saving…' : 'Add trade'}
+        </button>
       </form>
+      {error && <p role="alert">{error}</p>}
 
       <h2>Trade history</h2>
+      {loading && <p>Loading trades…</p>}
+      {!loading && !error && trades.length === 0 && <p>No trades logged yet.</p>}
       {trades.length === 0 && <p>No trades logged yet.</p>}
       <ul>
         {trades.map((trade) => (
