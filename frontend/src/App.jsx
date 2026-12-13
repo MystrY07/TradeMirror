@@ -188,21 +188,50 @@ export default function App() {
               </div>
             </div>
 
-            <h2>Behavioural Insights</h2>
+            <div className="behaviouralInsights">
 
-            {Object.keys(violationCounts).length === 0 ? (
-              <p>No rule violations detected.</p>
-            ) : (
-              <ul className="violationSummary">
-                {Object.entries(violationCounts).map(
-                  ([rule, count]) => (
-                    <li key={rule}>
-                      {rule}: {count}
-                    </li>
-                  )
-                )}
-              </ul>
-            )}
+              <h2>Patterns to work on</h2>
+
+              <p className="insightDescription">
+                Recognising a mistake is the first step
+                towards correcting it.
+              </p>
+
+              {Object.keys(violationCounts).length === 0 ? (
+                <p className="emptyInsights">
+                  No rule violations recorded.
+                </p>
+              ) : (
+                <div className="violationSummary">
+                  {Object.entries(violationCounts).map(
+                    ([rule, count]) => (
+                      <div className="violationItem" key={rule}>
+
+                        <div className="violationDetails">
+                          <span>{rule}</span>
+
+                          <span className="violationCount">
+                            {count} {count === 1
+                              ? 'occurrence'
+                              : 'occurrences'}
+                          </span>
+                        </div>
+
+                        <div className="progressTrack">
+                          <div
+                            className="progressFill"
+                            style={{
+                              width: `${(count / totalTrades) * 100}%`
+                            }}
+                          />
+                        </div>
+
+                      </div>
+                    )
+                  )}
+                </div>
+              )}
+            </div>
             <h2>Trade history</h2>
             {loading && <p>Loading trades…</p>}
             {!loading && !error && trades.length === 0 && <p>No trades logged yet.</p>}

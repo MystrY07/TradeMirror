@@ -264,3 +264,62 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Behavioural insights */
+.behaviouralInsights {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.behaviouralInsights h2 {
+  margin: 0 0 10px;
+}
+
+.insightDescription {
+  font-size: 14px;
+  color: var(--mutedText);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.violationSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.violationDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.violationCount {
+  color: var(--negative);
+  font-size: 13px;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 6px;
+  background-color: var(--background);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--negative);
+  border-radius: 4px;
+}
+
+.emptyInsights {
+  color: var(--mutedText);
+  font-size: 14px;
+}
