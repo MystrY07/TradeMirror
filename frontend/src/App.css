@@ -140,3 +140,40 @@
     font-size: 26px;
   }
 }
+
+/* Journal navigation */
+.journalNav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.journalNav button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--mutedText);
+  font-size: 14px;
+  padding: 10px 4px;
+  transition: color 0.2s;
+}
+
+.journalNav button:hover {
+  color: var(--primary);
+}
+
+.journalNav button.activeTab {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .journalNav {
+    gap: 10px;
+  }
+
+  .journalNav button {
+    font-size: 12px;
+  }
+}
