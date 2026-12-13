@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { assessTrades } from './rules'
 
 export default function App() {
   const [trades, setTrades] = useState([])
-
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const assessedTrades = assessTrades(trades)
+    .reverse()
 
   useEffect(() => {
     const controller = new AbortController()
@@ -70,7 +72,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>Trading Journal</h1>
+      <h1>TradeMirror</h1>
       <p>Log a simulated trade and review the decision behind it.</p>
 
       <form onSubmit={addTrade}>
@@ -110,7 +112,7 @@ export default function App() {
       {!loading && !error && trades.length === 0 && <p>No trades logged yet.</p>}
       {trades.length === 0 && <p>No trades logged yet.</p>}
       <ul>
-        {trades.map((trade) => (
+        {assessedTrades.map((trade) => (
           <li key={trade.id}>
             {trade.instrument} · {trade.entryTime.replace('T', ' ')} ·{' '}
             {trade.pnl.toLocaleString('en-IE', {
@@ -118,6 +120,18 @@ export default function App() {
               currency: 'USD',
             })}{' '}
             · Entry criteria {trade.followedCriteria ? 'met' : 'missed'}
+            {' · '}
+            Trade #{trade.tradeNumber}
+            {' · '}
+            <span style={{
+              color: trade.violations.length > 0
+                ? 'red'
+                : 'green'
+            }}>
+              {trade.violations.length > 0
+                ? trade.violations.join(', ')
+                : 'Compliant'}
+            </span>
           </li>
         ))}
       </ul>
