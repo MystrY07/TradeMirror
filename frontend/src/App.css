@@ -177,3 +177,90 @@
     font-size: 12px;
   }
 }
+
+/* Journal entry form */
+.tradeForm {
+  max-width: 760px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.tradeForm h2 {
+  font-size: 24px;
+  margin: 0 0 24px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--background);
+  color: var(--text);
+  outline-offset: 3px;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: 1px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.formHint {
+  font-size: 13px;
+  color: var(--mutedText);
+  line-height: 1.5;
+}
+
+.formDivider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.saveButton {
+  background-color: var(--primary);
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.saveButton:hover:not(:disabled) {
+  background-color: #45634E;
+}
+
+@media (max-width: 600px) {
+  .tradeForm {
+    padding: 20px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

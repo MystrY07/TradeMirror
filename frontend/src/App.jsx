@@ -246,35 +246,79 @@ export default function App() {
 
             <p>Focus on your execution, not just the outcome.</p>
           </section>
-          <form onSubmit={addTrade}>
-            <p>
-              <label>
-                Instrument <input name="instrument" placeholder="MNQ" required />
+          <form className="tradeForm" onSubmit={addTrade}>
+
+            <h2>Trade Details</h2>
+
+            <div className="formGrid">
+
+              <div className="formGroup">
+                <label htmlFor="instrument">Instrument</label>
+                <input
+                  id="instrument"
+                  name="instrument"
+                  placeholder="e.g. MNQ"
+                  required
+                />
+              </div>
+
+              <div className="formGroup">
+                <label htmlFor="entryTime">Entry Date & Time</label>
+                <input
+                  id="entryTime"
+                  name="entryTime"
+                  type="datetime-local"
+                  required
+                />
+              </div>
+
+              <div className="formGroup">
+                <label htmlFor="pnl">Net P&L (USD)</label>
+                <input
+                  id="pnl"
+                  name="pnl"
+                  type="number"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                />
+              </div>
+
+            </div>
+
+            <hr className="formDivider" />
+
+            <h2>Reflect on your decision</h2>
+
+            <div className="formGroup">
+              <label htmlFor="followedCriteria">
+                Did you follow your entry criteria?
               </label>
-            </p>
-            <p>
-              <label>
-                Entry time <input name="entryTime" type="datetime-local" required />
-              </label>
-            </p>
-            <p>
-              <label>
-                Net P&L (USD) <input name="pnl" type="number" step="0.01" required />
-              </label>
-            </p>
-            <p>
-              <label>
-                Followed entry criteria?{' '}
-                <select name="followedCriteria" defaultValue="" required>
-                  <option value="" disabled>Select an answer</option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
-                </select>
-              </label>
-            </p>
-            <button type="submit" disabled={loading || saving}>
-              {saving ? 'Saving…' : 'Add trade'}
+
+              <span className="formHint">
+                Be honest with yourself, regardless of the outcome.
+              </span>
+
+              <select
+                id="followedCriteria"
+                name="followedCriteria"
+                defaultValue=""
+                required
+              >
+                <option value="" disabled>Select an answer</option>
+                <option value="yes">Yes, I followed my criteria</option>
+                <option value="no">No, I deviated from my plan</option>
+              </select>
+            </div>
+
+            <button
+              className="saveButton"
+              type="submit"
+              disabled={loading || saving}
+            >
+              {saving ? 'Saving...' : 'Save Journal Entry'}
             </button>
+
           </form>
         </>
       )}
