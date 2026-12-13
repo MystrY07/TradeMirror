@@ -1,14 +1,33 @@
-# TradeMirror
+## Automated Testing
 
-A final-year cybersecurity project for recording trades and identifying
-repeated breaches of a trader's own rules.
+Automated backend testing is implemented using Pytest
+and FastAPI's TestClient.
 
-## Midpoint prototype
+The tests cover:
 
-The first prototype will let a trader log a simulated trade, view their
-trade history, and see when they exceed a daily trade limit.
+- Trade creation and retrieval.
+- Empty journal handling.
+- Negative P&L values.
+- Invalid and missing inputs.
+- Instrument name normalisation.
 
-## Planned security features
+Each test uses an isolated temporary SQLite database
+to prevent interference with existing journal data.
 
-The application will use authentication and server-side ownership checks
-to restrict access to each user's trade records.
+### Running the Tests
+
+From the backend directory, with the virtual
+environment activated:
+
+```cmd
+python -m pytest -v
+```
+
+The current test suite contains nine automated backend tests.
+
+| Pytest | Automated backend testing |
+| HTTPX | API request testing |
+
+- Automated backend functionality and input validation tests.
+- Expanded functional and security testing.
+- Automated behavioural rule assessment testing.
