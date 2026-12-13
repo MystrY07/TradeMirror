@@ -92,9 +92,29 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>TradeMirror</h1>
-      <p>Log a simulated trade and review the decision behind it.</p>
+    <main className="journalContainer">
+
+      <header className="journalHeader">
+        <div className="brand">
+          <div className="logoPlaceholder"></div>
+          <span className="brandName">TradeMirror</span>
+        </div>
+
+        <span className="headerLabel">My Journal</span>
+      </header>
+
+      <section className="introduction">
+        <span className="sectionLabel">
+          Your trading journey
+        </span>
+
+        <h1>Reflect. Refine. Repeat.</h1>
+
+        <p>
+          Become a more disciplined trader,
+          one decision at a time.
+        </p>
+      </section>
       <section className="summary">
         <h2>Trading Overview</h2>
 
