@@ -116,31 +116,58 @@ export default function App() {
         </p>
       </section>
       <section className="summary">
-        <h2>Trading Overview</h2>
+        <h2>Your Progress:</h2>
 
         <div className="stats">
           <div className="statCard">
-            <h3>Total Trades</h3>
-            <p>{totalTrades}</p>
-          </div>
-
-          <div className="statCard">
-            <h3>Net P&L</h3>
-            <p>${netPnl.toFixed(2)}</p>
-          </div>
-
-          <div className="statCard">
             <h3>Rule Adherence</h3>
-            <p>
+
+            <p className="statValue primaryText">
               {totalTrades > 0
                 ? `${adherenceRate.toFixed(0)}%`
                 : 'N/A'}
             </p>
+
+            <span className="statDescription">
+              Trades following all assessed rules
+            </span>
+          </div>
+
+          <div className="statCard">
+            <h3>Trades Recorded</h3>
+
+            <p className="statValue">
+              {totalTrades}
+            </p>
+
+            <span className="statDescription">
+              Entries in your journal
+            </span>
           </div>
 
           <div className="statCard">
             <h3>Flagged Trades</h3>
-            <p>{flaggedTrades}</p>
+
+            <p className="statValue negativeText">
+              {flaggedTrades}
+            </p>
+
+            <span className="statDescription">
+              Opportunities to improve
+            </span>
+          </div>
+
+          <div className="statCard">
+            <h3>Net P&L</h3>
+
+            <p className={`statValue ${netPnl < 0 ? 'negativeText' : 'primaryText'
+              }`}>
+              ${netPnl.toFixed(2)}
+            </p>
+
+            <span className="statDescription">
+              Output from your Input
+            </span>
           </div>
         </div>
 

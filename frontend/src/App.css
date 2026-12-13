@@ -69,3 +69,74 @@
     font-size: 30px;
   }
 }
+
+/* Progress and statistics */
+.summary {
+  margin-bottom: 32px;
+}
+
+.summary h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.statCard h3 {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--mutedText);
+  margin: 0;
+}
+
+.statValue {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  margin: 16px 0 10px;
+}
+
+.statDescription {
+  font-size: 12px;
+  color: var(--mutedText);
+  line-height: 1.5;
+}
+
+.primaryText {
+  color: var(--primary);
+}
+
+.negativeText {
+  color: var(--negative);
+}
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    gap: 10px;
+  }
+
+  .statCard {
+    padding: 16px;
+  }
+
+  .statValue {
+    font-size: 26px;
+  }
+}
