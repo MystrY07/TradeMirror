@@ -9,6 +9,27 @@ export default function App() {
   const assessedTrades = assessTrades(trades)
     .reverse()
 
+  // calcluate total no trades, pnl, flagged trades and %of trades w/o rule violations
+  const totalTrades = assessedTrades.length
+  const netPnl = assessedTrades.reduce(
+    (total, trade) => total + trade.pnl, 0
+  )
+  const flaggedTrades = assessedTrades.filter(
+    trade => trade.violations.length > 0
+  ).length
+  const adherenceRate = totalTrades > 0
+    ? ((totalTrades - flaggedTrades) / totalTrades) * 100
+    : 0
+
+  //loops thru assessed trades and counts how many times rule was broken.
+  const violationCounts = {}
+  assessedTrades.forEach(trade => {
+    trade.violations.forEach(violation => {
+      violationCounts[violation] =
+        (violationCounts[violation] || 0) + 1
+    })
+  })
+
   useEffect(() => {
     const controller = new AbortController()
 
@@ -74,7 +95,51 @@ export default function App() {
     <main>
       <h1>TradeMirror</h1>
       <p>Log a simulated trade and review the decision behind it.</p>
+      <section className="summary">
+        <h2>Trading Overview</h2>
 
+        <div className="stats">
+          <div className="statCard">
+            <h3>Total Trades</h3>
+            <p>{totalTrades}</p>
+          </div>
+
+          <div className="statCard">
+            <h3>Net P&L</h3>
+            <p>${netPnl.toFixed(2)}</p>
+          </div>
+
+          <div className="statCard">
+            <h3>Rule Adherence</h3>
+            <p>
+              {totalTrades > 0
+                ? `${adherenceRate.toFixed(0)}%`
+                : 'N/A'}
+            </p>
+          </div>
+
+          <div className="statCard">
+            <h3>Flagged Trades</h3>
+            <p>{flaggedTrades}</p>
+          </div>
+        </div>
+
+        <h2>Behavioural Insights</h2>
+
+        {Object.keys(violationCounts).length === 0 ? (
+          <p>No rule violations detected.</p>
+        ) : (
+          <ul className="violationSummary">
+            {Object.entries(violationCounts).map(
+              ([rule, count]) => (
+                <li key={rule}>
+                  {rule}: {count}
+                </li>
+              )
+            )}
+          </ul>
+        )}
+      </section>
       <form onSubmit={addTrade}>
         <p>
           <label>
