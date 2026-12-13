@@ -26,16 +26,20 @@ def connect():
     return connection
 
 
-with closing(connect()) as connection, connection:
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS trades (
-            id INTEGER PRIMARY KEY,
-            instrument TEXT NOT NULL,
-            entry_time TEXT NOT NULL,
-            pnl REAL NOT NULL,
-            followed_criteria INTEGER NOT NULL
-        )
-    """)
+def init_db():
+    with closing(connect()) as connection, connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS trades (
+                id INTEGER PRIMARY KEY,
+                instrument TEXT NOT NULL,
+                entry_time TEXT NOT NULL,
+                pnl REAL NOT NULL,
+                followed_criteria INTEGER NOT NULL
+            )
+        """)
+
+
+init_db()
 
 
 @app.post("/trades", response_model=Trade, status_code=status.HTTP_201_CREATED)
