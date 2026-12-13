@@ -31,6 +31,41 @@ export default function App() {
     })
   })
 
+  //groups all trades withe the same date together.
+  const tradesByDate = {}
+
+  assessedTrades.forEach(trade => {
+    const date = trade.entryTime.split('T')[0]
+
+    if (!tradesByDate[date]) {
+      tradesByDate[date] = []
+    }
+
+    tradesByDate[date].push(trade)
+  })
+
+  //collection of days, each with its own everything. Most recent shows first
+  const dailyHistory = Object.entries(tradesByDate)
+    .sort(([dateA], [dateB]) => dateB.localeCompare(dateA))
+    .map(([date, dailyTrades]) => {
+
+      const dailyPnl = dailyTrades.reduce(
+        (total, trade) => total + trade.pnl, 0
+      )
+
+      const flagged = dailyTrades.filter(
+        trade => trade.violations.length > 0
+      ).length
+
+      return {
+        date,
+        trades: dailyTrades,
+        dailyPnl,
+        flagged,
+        compliant: dailyTrades.length - flagged
+      }
+    })
+
   useEffect(() => {
     const controller = new AbortController()
 
@@ -118,7 +153,7 @@ export default function App() {
           </button>
         </nav>
       </header>
-      {activeTab === 'journal' && (
+      {activeTab === 'journal' && ( //react journal tab
         <>
           <section className="introduction">
             <span className="sectionLabel">
@@ -232,39 +267,118 @@ export default function App() {
                 </div>
               )}
             </div>
-            <h2>Trade history</h2>
-            {loading && <p>Loading trades…</p>}
-            {!loading && !error && trades.length === 0 && <p>No trades logged yet.</p>}
-            {trades.length === 0 && <p>No trades logged yet.</p>}
+            <section className="journalHistory">
+              <h2>Journal entries</h2>
+              <p className="historyDescription">
+                Every trading day is an opportunity to learn.
+              </p>
 
-            <ul>
-              {assessedTrades.map((trade) => (
-                <li key={trade.id}>
-                  {trade.instrument} · {trade.entryTime.replace('T', ' ')} ·{' '}
-                  {trade.pnl.toLocaleString('en-IE', {
-                    style: 'currency',
-                    currency: 'USD',
-                  })}{' '}
-                  · Entry criteria {trade.followedCriteria ? 'met' : 'missed'}
-                  {' · '}
-                  Trade #{trade.tradeNumber}
-                  {' · '}
-                  <span style={{
-                    color: trade.violations.length > 0
-                      ? 'red'
-                      : 'green'
-                  }}>
-                    {trade.violations.length > 0
-                      ? trade.violations.join(', ')
-                      : 'Compliant'}
-                  </span>
-                </li>
-              ))}
-            </ul>
+              {loading && <p>Loading trades...</p>}
+
+              {!loading && !error && trades.length === 0 && (
+                <p className="emptyHistory">
+                  Your trading journey starts with your first entry.
+                </p>
+              )}
+
+              <div className="dailyHistory">
+                {dailyHistory.map(day => (
+                  <details className="journalDay" key={day.date}>
+                    <summary className="daySummary">
+                      <div className="dayDetails">
+
+                        <h3>
+                          {new Date(`${day.date}T00:00:00`)
+                            .toLocaleDateString('en-IE', {
+                              day: 'numeric',
+                              month: 'long',
+                              year: 'numeric'
+                            })}
+                        </h3>
+
+                        <span className="dayTradeCount">
+                          {day.trades.length}
+                          {day.trades.length === 1 ? ' trade' : ' trades'}
+                        </span>
+
+                        <div className="dayAssessment">
+                          <span className="primaryText">
+                            {day.compliant} compliant
+                          </span>
+                          <span className="negativeText">
+                            {day.flagged} flagged
+                          </span>
+                        </div>
+
+                      </div>
+
+                      <span className={`dayPnl ${day.dailyPnl < 0
+                        ? 'negativeText'
+                        : 'primaryText'
+                        }`}>
+                        {day.dailyPnl.toLocaleString('en-IE', {
+                          style: 'currency',
+                          currency: 'USD'
+                        })}
+                      </span>
+
+                    </summary>
+
+                    <div className="dayTrades">
+
+                      {day.trades.map(trade => (
+                        <article className="tradeRow" key={trade.id}>
+
+                          <span className="tradeTime">
+                            {trade.entryTime.split('T')[1].slice(0, 5)}
+                          </span>
+
+                          <div className="tradeDetails">
+
+                            <h4>{trade.instrument}</h4>
+
+                            {trade.violations.length === 0 ? (
+                              <span className="primaryText">
+                                Assessed rules followed
+                              </span>
+                            ) : (
+                              trade.violations.map(violation => (
+                                <span
+                                  className="negativeText"
+                                  key={violation}
+                                >
+                                  {violation}
+                                </span>
+                              ))
+                            )}
+
+                          </div>
+
+                          <span className={`tradePnl ${trade.pnl < 0
+                            ? 'negativeText'
+                            : 'primaryText'
+                            }`}>
+                            {trade.pnl.toLocaleString('en-IE', {
+                              style: 'currency',
+                              currency: 'USD'
+                            })}
+                          </span>
+
+                        </article>
+                      ))}
+
+                    </div>
+
+                  </details>
+                ))}
+
+              </div>
+
+            </section>
           </section>
         </>
       )}
-      {activeTab === 'entry' && (
+      {activeTab === 'entry' && (//react entry tab
         <>
           <section className="introduction">
             <span className="sectionLabel">

@@ -323,3 +323,156 @@
   color: var(--mutedText);
   font-size: 14px;
 }
+
+/* Daily journal history */
+.journalHistory {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.journalHistory h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.historyDescription {
+  font-size: 14px;
+  color: var(--mutedText);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.journalDay {
+  border-bottom: 1px solid var(--border);
+}
+
+.daySummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.daySummary::-webkit-details-marker {
+  display: none;
+}
+
+.daySummary:hover {
+  background-color: #EDEFE8;
+}
+
+.daySummary::after {
+  content: '+';
+  font-size: 20px;
+  color: var(--mutedText);
+}
+
+.journalDay[open] .daySummary::after {
+  content: '−';
+}
+
+.dayDetails {
+  flex: 1;
+}
+
+.dayDetails h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: normal;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.dayTradeCount {
+  color: var(--mutedText);
+  font-size: 13px;
+}
+
+.dayAssessment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.dayPnl {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+}
+
+.dayTrades {
+  padding: 0 20px 16px;
+  margin-left: 10px;
+  border-left: 2px solid var(--border);
+}
+
+.tradeRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tradeRow:last-child {
+  border-bottom: none;
+}
+
+.tradeTime {
+  font-size: 13px;
+  color: var(--mutedText);
+  padding-top: 2px;
+}
+
+.tradeDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tradeDetails h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tradeDetails span {
+  font-size: 12px;
+}
+
+.tradePnl {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.emptyHistory {
+  color: var(--mutedText);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .dayDetails h3 {
+    font-size: 17px;
+  }
+
+  .dayPnl {
+    font-size: 17px;
+  }
+
+  .daySummary {
+    gap: 10px;
+  }
+
+  .dayTrades {
+    padding-left: 12px;
+    padding-right: 0;
+  }
+
+  .tradeRow {
+    gap: 12px;
+  }
+}
