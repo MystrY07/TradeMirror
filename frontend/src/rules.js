@@ -19,6 +19,9 @@ export function assessTrades(trades, dailyLimit = 2) {
         if (dailyCounts[date] > dailyLimit) {
             violations.push('Daily trade limit exceeded')
         }
+        if (trade.followedCriteria === false) {
+            violations.push('Entry criteria not followed')
+        }
 
         return {
             ...trade,
