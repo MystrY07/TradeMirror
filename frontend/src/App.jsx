@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { assessTrades } from './rules'
-
+import './App.css'
 export default function App() {
   const [trades, setTrades] = useState([])
   const [loading, setLoading] = useState(true)
